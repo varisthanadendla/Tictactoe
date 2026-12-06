@@ -1,0 +1,31 @@
+<!DOCTYPE>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tic-Tac-Toe</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="game">
+      <h1>Tic-Tac-Toe</h1>
+      <p id="status" class="status" aria-live="polite">Player X's turn</p>
+
+      <div id="board" class="board" role="grid" aria-label="Tic-Tac-Toe board">
+        <button class="cell" data-index="0" role="gridcell" aria-label="Top left"></button>
+        <button class="cell" data-index="1" role="gridcell" aria-label="Top center"></button>
+        <button class="cell" data-index="2" role="gridcell" aria-label="Top right"></button>
+        <button class="cell" data-index="3" role="gridcell" aria-label="Middle left"></button>
+        <button class="cell" data-index="4" role="gridcell" aria-label="Middle center"></button>
+        <button class="cell" data-index="5" role="gridcell" aria-label="Middle right"></button>
+        <button class="cell" data-index="6" role="gridcell" aria-label="Bottom left"></button>
+        <button class="cell" data-index="7" role="gridcell" aria-label="Bottom center"></button>
+        <button class="cell" data-index="8" role="gridcell" aria-label="Bottom right"></button>
+      </div>
+
+      <button id="reset" class="reset">Restart Game</button>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>

@@ -1,0 +1,76 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  display: grid;
+  place-items: center;
+  font-family: Arial, sans-serif;
+  background: #f1f5f9;
+  color: #1e293b;
+}
+
+.game {
+  width: min(90vw, 420px);
+  text-align: center;
+}
+
+h1 {
+  margin-bottom: 8px;
+}
+
+.status {
+  min-height: 24px;
+  font-size: 1.1rem;
+  font-weight: bold;
+}
+
+.board {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin: 20px 0;
+}
+
+.cell {
+  aspect-ratio: 1;
+  border: 0;
+  border-radius: 12px;
+  background: white;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.12);
+  color: #2563eb;
+  font-size: clamp(2.5rem, 15vw, 5rem);
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.cell:hover:not(:disabled) {
+  background: #eff6ff;
+}
+
+.cell:focus-visible,
+.reset:focus-visible {
+  outline: 3px solid #f59e0b;
+  outline-offset: 3px;
+}
+
+.cell:disabled {
+  cursor: default;
+}
+
+.reset {
+  border: 0;
+  border-radius: 8px;
+  padding: 12px 20px;
+  background: #2563eb;
+  color: white;
+  font-size: 1rem;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.reset:hover {
+  background: #1d4ed8;
+}

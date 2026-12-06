@@ -8,8 +8,9 @@ body {
   display: grid;
   place-items: center;
   font-family: Arial, sans-serif;
-  background: #f1f5f9;
+  background: var(--page-background, #f1f5f9);
   color: #1e293b;
+  transition: background-color 180ms ease;
 }
 
 .game {
@@ -51,13 +52,33 @@ h1 {
 }
 
 .cell:focus-visible,
-.reset:focus-visible {
+.reset:focus-visible,
+.background-picker input:focus-visible {
   outline: 3px solid #f59e0b;
   outline-offset: 3px;
 }
 
 .cell:disabled {
   cursor: default;
+}
+
+.background-picker {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin: 16px 0;
+  font-weight: bold;
+}
+
+.background-picker input {
+  width: 44px;
+  height: 36px;
+  padding: 3px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  background: white;
+  cursor: pointer;
 }
 
 .reset {

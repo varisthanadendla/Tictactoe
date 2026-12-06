@@ -1,6 +1,7 @@
 const cells = [...document.querySelectorAll(".cell")];
 const status = document.getElementById("status");
 const resetButton = document.getElementById("reset");
+const backgroundColorPicker = document.getElementById("background-color");
 
 let board = Array(9).fill("");
 let currentPlayer = "X";
@@ -11,6 +12,30 @@ const winningLines = [
   [0, 3, 6], [1, 4, 7], [2, 5, 8],
   [0, 4, 8], [2, 4, 6]
 ];
+
+function setBackgroundColor(color) {
+  document.documentElement.style.setProperty("--page-background", color);
+  backgroundColorPicker.value = color;
+  try {
+    localStorage.setItem("tic-tac-toe-background", color);
+  } catch (error) {
+    // The chosen color still works for this page view if storage is unavailable.
+  }
+}
+
+try {
+  const savedColor = localStorage.getItem("tic-tac-toe-background");
+  if (savedColor && /^#[0-9a-f]{6}$/i.test(savedColor)) {
+    backgroundColorPicker.value = savedColor;
+    document.documentElement.style.setProperty("--page-background", savedColor);
+  }
+} catch (error) {
+  // Use the default background if browser storage is unavailable.
+}
+
+backgroundColorPicker.addEventListener("input", event => {
+  setBackgroundColor(event.target.value);
+});
 
 function playTurn(index) {
   if (!gameActive || board[index]) return;
